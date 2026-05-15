@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "NutriTrack AI",
+    "slug": "nutritrack-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "nutritrack",
+    "userInterfaceStyle": "automatic",
+    "primaryColor": "#10b981",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#10b981"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.nutritrack.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Камера потрібна для розпізнавання їжі та сканування штрихкодів.",
+        "NSPhotoLibraryUsageDescription": "Доступ до фото для аналізу страв.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "ai.nutritrack.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#10b981"
+      },
+      "permissions": ["CAMERA", "NOTIFICATIONS"]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "apiUrl": "http://localhost:4000"
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-image-picker",
+      "expo-notifications",
+      "expo-localization"
+    ]
+  }
+}

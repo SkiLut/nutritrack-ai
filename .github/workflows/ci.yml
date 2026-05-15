@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Generate Prisma client
+        run: npm --workspace @nutritrack/backend exec prisma generate
+
+      - name: Build shared package
+        run: npm run shared:build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck (all workspaces)
+        run: |
+          npm run backend:typecheck
+          npm run web:typecheck
+          npm run mobile:typecheck
+
+      - name: Tests
+        run: npm run test
+
+      - name: Build
+        run: |
+          npm run backend:build
+          npm run web:build
