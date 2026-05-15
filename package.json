@@ -1,0 +1,34 @@
+{
+  "name": "nutritrack-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NutriTrack AI — AI-powered calorie counter & nutrition tracking for Android, iOS and Web",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "backend:dev": "npm --workspace @nutritrack/backend run dev",
+    "backend:build": "npm --workspace @nutritrack/backend run build",
+    "backend:start": "npm --workspace @nutritrack/backend run start",
+    "backend:test": "npm --workspace @nutritrack/backend run test",
+    "backend:lint": "npm --workspace @nutritrack/backend run lint",
+    "backend:typecheck": "npm --workspace @nutritrack/backend run typecheck",
+    "mobile:start": "npm --workspace @nutritrack/mobile run start",
+    "mobile:web": "npm --workspace @nutritrack/mobile run web",
+    "mobile:typecheck": "npm --workspace @nutritrack/mobile run typecheck",
+    "web:dev": "npm --workspace @nutritrack/web run dev",
+    "web:build": "npm --workspace @nutritrack/web run build",
+    "web:preview": "npm --workspace @nutritrack/web run preview",
+    "web:typecheck": "npm --workspace @nutritrack/web run typecheck",
+    "shared:build": "npm --workspace @nutritrack/shared run build",
+    "lint": "npm run backend:lint",
+    "typecheck": "npm run shared:build && npm run backend:typecheck && npm run web:typecheck && npm run mobile:typecheck",
+    "build": "npm run shared:build && npm run backend:build && npm run web:build",
+    "test": "npm run backend:test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
